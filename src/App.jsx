@@ -49,8 +49,9 @@ export default function App() {
 
   const experiment = useExperiment("checkout_offer");
   const variantKey = experiment?.value ?? "control";
+  const OFFER_DISCOUNT_AMOUNT = 50;
   const flagsmithRecommendedChoice =
-    variantKey === "free_delivery" ? "free_delivery" : "discount_10";
+    variantKey === "free_delivery" ? "free_delivery" : "discount_50";
 
   useEffect(() => {
     setSelectedChoice(flagsmithRecommendedChoice);
@@ -64,8 +65,8 @@ export default function App() {
   const activeChoice = selectedChoice ?? flagsmithRecommendedChoice;
 
   const discountAmount = useMemo(() => {
-    if (!isOfferUnlocked || activeChoice !== "discount_10") return 0;
-    return Math.round(subtotal * 0.1);
+    if (!isOfferUnlocked || activeChoice !== "discount_50") return 0;
+    return OFFER_DISCOUNT_AMOUNT;
   }, [isOfferUnlocked, activeChoice, subtotal]);
 
   const deliveryFee = useMemo(() => {
@@ -105,7 +106,7 @@ export default function App() {
       ? "Standard Checkout (Below ₹500)"
       : activeChoice === "free_delivery"
       ? "Free Delivery (₹500+)"
-      : "10% Off Order (₹500+)";
+      : "₹50 Off Order (₹500+)";
 
     try {
       flagsmith.trackEvent("purchase_completed", {
@@ -139,7 +140,7 @@ export default function App() {
           <span className="eyebrow">Flagsmith Experimentation Studio</span>
           <h1>OfferMart</h1>
           <p className="subtitle">
-            Unlock Free Delivery or 10% Off once your cart reaches ₹500.
+            Unlock Free Delivery or ₹50 Off once your cart reaches ₹500.
           </p>
         </div>
 
@@ -156,8 +157,8 @@ export default function App() {
           <h2>Smart Checkout Perks at ₹500+</h2>
           <p>
             {isOfferUnlocked
-              ? "Choose either Free Delivery or 10% Off directly inside your cart before completing checkout."
-              : `Your current subtotal is ₹${subtotal}. Reach ₹${MIN_ORDER_FOR_OFFER} to switch between Free Delivery and 10% Off.`}
+              ? "Choose either Free Delivery or ₹50 Off directly inside the cart before completing checkout."
+              : `Your current subtotal is ₹${subtotal}. Reach ₹${MIN_ORDER_FOR_OFFER} to switch between Free Delivery and ₹50 Off.`}
           </p>
         </div>
         <div className="progress-wrap">
@@ -267,14 +268,14 @@ export default function App() {
                 type="button"
                 disabled={!isOfferUnlocked}
                 className={`offer-choice-btn ${ isOfferUnlocked && activeChoice === "free_delivery" ? "selected" : "" }`} onClick={() => handleSelectOffer("free_delivery")} > <span className="choice-title">Free Delivery</span> <span className="choice-sub">Saves ₹{BASE_DELIVERY_FEE} shipping</span> </button>  <button type="button" disabled={!isOfferUnlocked} className={`offer-choice-btn ${
-                  isOfferUnlocked && activeChoice === "discount_10" ? "selected" : ""
+                  isOfferUnlocked && activeChoice === "discount_50" ? "selected" : ""
                 }`}
-                onClick={() => handleSelectOffer("discount_10")}
+                onClick={() => handleSelectOffer("discount_50")}
               >
-                <span className="choice-title">10% Off Order</span>
+                <span className="choice-title">₹50 Off Order</span>
                 <span className="choice-sub">
                   {isOfferUnlocked
-                    ? `Saves ₹${Math.round(subtotal * 0.1)}` : "10\% off subtotal"} </span> </button> </div> </div>  <div className="summary-lines"> <div> <span>Subtotal</span> <strong>₹{subtotal}</strong> </div> <div> <span>10\% Offer Discount</span> <strong>-₹{discountAmount}</strong> </div> <div> <span>Delivery Fee</span> <strong>{subtotal === 0 ? "₹0" : deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</strong>
+                    ? "Saves ₹50 on ₹500+" : "10\% off subtotal"} </span> </button> </div> </div>  <div className="summary-lines"> <div> <span>Subtotal</span> <strong>₹{subtotal}</strong> </div> <div> <span>10\% Offer Discount</span> <strong>-₹{discountAmount}</strong> </div> <div> <span>Delivery Fee</span> <strong>{subtotal === 0 ? "₹0" : deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</strong>
             </div>
             <div className="summary-total">
               <span>Total</span>
