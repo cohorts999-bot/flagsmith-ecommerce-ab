@@ -688,3 +688,93 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mascotBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+
+.mascot-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mascot-avatar-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: mascotFloat 2.8s ease-in-out infinite;
+}
+
+.mascot-card.mood-unlocked .mascot-avatar-wrap,
+.mascot-card.mood-celebrate .mascot-avatar-wrap {
+  background: rgba(45, 212, 191, 0.18);
+  border-color: rgba(45, 212, 191, 0.45);
+  animation: mascotBounce 1.4s ease-in-out infinite;
+}
+
+.mascot-svg {
+  width: 58px;
+  height: 58px;
+}
+
+.mascot-bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.mascot-name {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5eead4;
+  margin-bottom: 3px;
+}
+
+.mascot-bubble p {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-boost {
+  margin-top: 10px;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-boost:hover {
+  background: rgba(45, 212, 191, 0.24);
+  transform: translateY(-1px);
+}

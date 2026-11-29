@@ -49,8 +49,82 @@ const CATEGORIES = ["All", "Audio", "Wearables", "Power", "Desk Setup"];
 const MIN_ORDER_FOR_OFFER = 500;
 const BASE_DELIVERY_FEE = 49;
 
+function AnimeMascot({ subtotal, remainingForOffer, isOfferUnlocked, activeChoice, orderConfirmed }) {
+  const mood = orderConfirmed
+    ? "celebrate"
+    : isOfferUnlocked
+    ? "unlocked"
+    : subtotal > 0
+    ? "cheering"
+    : "idle";
+
+  const speechText = orderConfirmed
+    ? "Sugoi! Order placed and conversion synced!"
+    : isOfferUnlocked
+    ? activeChoice === "free_delivery"
+      ? "Yatta! ₹500+ unlocked — Free Delivery active!"
+      : "Yatta! ₹500+ unlocked — 9% Off applied!"
+    : subtotal === 0
+    ? "Hey! Add gear to hit ₹500 and unlock checkout perks!"
+    : `Ganbatte! Just ₹${remainingForOffer} more to unlock your ₹500+ perk!`;
+
+  return (
+    <div className={`mascot-card mood-${mood}`}>
+      <div className="mascot-avatar-wrap" aria-hidden="true">
+        <svg viewBox="0 0 120 120" className="mascot-svg">
+          <defs>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1e293b" />
+              <stop offset="100%" stopColor="#0f766e" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="62" r="46" fill="#fef3c7" opacity="0.55" />
+          <path d="M24 64 C22 30, 98 30, 96 64 L92 92 L28 92 Z" fill="url(#hairGrad)" />
+          <circle cx="60" cy="64" r="28" fill="#ffe4d6" />
+          <path
+            d="M32 56 Q44 38 60 52 Q74 38 88 56 Q78 30 60 28 Q42 30 32 56 Z"
+            fill="url(#hairGrad)"
+          />
+          <polygon points="36,34 28,16 48,28" fill="#0f766e" />
+          <polygon points="84,34 92,16 72,28" fill="#0f766e" />
+          {isOfferUnlocked || orderConfirmed ? (
+            <>
+              <path d="M44 62 Q49 55 54 62" stroke="#1e293b" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+              <path d="M66 62 Q71 55 76 62" stroke="#1e293b" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+            </>
+          ) : (
+            <>
+              <ellipse cx="49" cy="62" rx="4.2" ry="5.5" fill="#1e293b" />
+              <ellipse cx="71" cy="62" rx="4.2" ry="5.5" fill="#1e293b" />
+              <circle cx="47.5" cy="60" r="1.6" fill="#ffffff" />
+              <circle cx="69.5" cy="60" r="1.6" fill="#ffffff" />
+            </>
+          )}
+          <ellipse cx="41" cy="70" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+          <ellipse cx="79" cy="70" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+          {isOfferUnlocked || orderConfirmed ? (
+            <path d="M53 74 Q60 83 67 74 Z" fill="#e11d48" />
+          ) : (
+            <path d="M54 75 Q60 80 66 75" stroke="#1e293b" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          )}
+          {isOfferUnlocked && (
+            <>
+              <text x="14" y="34" fontSize="14" fill="#f59e0b">✦</text>
+              <text x="96" y="32" fontSize="14" fill="#10b981">✦</text>
+            </>
+          )}
+        </svg>
+      </div>
+      <div className="mascot-bubble">
+        <span className="mascot-name">Miko · Perk Guide</span>
+        <p>{speechText}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  const [cart, setCart] = useState({ earbuds: 1, keycaps: 1 });
+  const [cart, setCart] = useState({ earbuds: 1 });
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [orderInfo, setOrderInfo] = useState(null);
@@ -117,6 +191,15 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  function quickBoostTo500() {
+    setOrderInfo(null);
+    triggerCartBump();
+    setCart((prev) => ({
+      ...prev,
+      charger: (prev.charger || 0) + 1,
+    }));
   }
 
   function handleSelectOffer(choice) {
@@ -186,17 +269,16 @@ export default function App() {
       </header>
 
       <section className="threshold-banner fade-up">
-        <div className="threshold-copy">
-          <h2>Smart Checkout Perks at ₹500+</h2>
-          <p>
-            {isOfferUnlocked
-              ? "Pick Free Delivery or 9% Off directly in your cart below before completing checkout."
-              : `Current subtotal is ₹${subtotal}. Reach ₹${MIN_ORDER_FOR_OFFER} to choose between Free Delivery and 9% Off.`}
-          </p>
-        </div>
+        <AnimeMascot
+          subtotal={subtotal}
+          remainingForOffer={remainingForOffer}
+          isOfferUnlocked={isOfferUnlocked}
+          activeChoice={activeChoice}
+          orderConfirmed={Boolean(orderInfo)}
+        />
         <div className="progress-wrap">
           <div className="progress-meta">
-            <span>₹500 Threshold</span>
+            <span>₹500 Perk Goal</span>
             <span>
               ₹{Math.min(subtotal, MIN_ORDER_FOR_OFFER)} / ₹{MIN_ORDER_FOR_OFFER} ({progressPct}%)
             </span>
@@ -204,6 +286,11 @@ export default function App() {
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
+          {!isOfferUnlocked && (
+            <button type="button" className="btn-boost" onClick={quickBoostTo500}>
+              + Quick Add GaN Charger (₹299) to Hit ₹500
+            </button>
+          )}
         </div>
       </section>
 
