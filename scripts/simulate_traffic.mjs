@@ -23,7 +23,7 @@ for (let i = 1; i <= TOTAL_USERS; i++) {
   const expFlag = await flagsmith.getExperimentFlag("checkout_offer", identity);
   const variant = String(expFlag?.variant ?? "");
 
-  const isFree = variant === "free_delivery";
+  const isFree = String(variant).toLowerCase().includes("free");
   const conversionProb = isFree ? 0.28 : 0.18;
   const converted = Math.random() < conversionProb;
 

@@ -134,8 +134,9 @@ export default function App() {
 
   const experiment = useExperiment("checkout_offer");
   const variantKey = experiment?.value ?? "control";
-  const flagsmithRecommendedChoice =
-    variantKey === "free_delivery" ? "free_delivery" : "discount_9";
+  const flagsmithRecommendedChoice = String(variantKey).toLowerCase().includes("free")
+    ? "free_delivery"
+    : "discount_9";
 
   useEffect(() => {
     setSelectedChoice(flagsmithRecommendedChoice);
