@@ -193,12 +193,20 @@ export default function App() {
     });
   }
 
+  const nearestBoostProduct = useMemo(() => {
+    if (remainingForOffer <= 0) return null;
+    const reachingGoal = PRODUCTS.filter((p) => p.price >= remainingForOffer);
+    const pool = reachingGoal.length > 0 ? reachingGoal : PRODUCTS;
+    return [...pool].sort((a, b) => Math.abs(a.price - remainingForOffer) - Math.abs(b.price - remainingForOffer))[0];
+  }, [remainingForOffer]);
+
   function quickBoostTo500() {
+    if (!nearestBoostProduct) return;
     setOrderInfo(null);
     triggerCartBump();
     setCart((prev) => ({
       ...prev,
-      charger: (prev.charger || 0) + 1,
+      [nearestBoostProduct.id]: (prev[nearestBoostProduct.id] || 0) + 1,
     }));
   }
 
@@ -286,9 +294,9 @@ export default function App() {
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
-          {!isOfferUnlocked && (
+          {!isOfferUnlocked && nearestBoostProduct && (
             <button type="button" className="btn-boost" onClick={quickBoostTo500}>
-              + Quick Add GaN Charger (₹299) to Hit ₹500
+              + Add {nearestBoostProduct.name} (₹{nearestBoostProduct.price}) · Need ₹{remainingForOffer}
             </button>
           )}
         </div>
