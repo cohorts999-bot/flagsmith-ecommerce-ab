@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import flagsmith from "@flagsmith/flagsmith";
 import { useExperiment } from "@flagsmith/flagsmith/react";
 
