@@ -63,7 +63,7 @@ function AnimeMascot({ subtotal, remainingForOffer, isOfferUnlocked, activeChoic
     : isOfferUnlocked
     ? activeChoice === "free_delivery"
       ? "Yatta! ₹500+ unlocked — Free Delivery active!"
-      : "Yatta! ₹500+ unlocked — 9% Off applied!"
+      : "Yatta! ₹500+ unlocked — 8% Off applied!"
     : subtotal === 0
     ? "Hey! Add gear to hit ₹500 and unlock checkout perks!"
     : `Ganbatte! Just ₹${remainingForOffer} more to unlock your ₹500+ perk!`;
@@ -136,7 +136,7 @@ export default function App() {
   const variantKey = experiment?.value ?? "control";
   const flagsmithRecommendedChoice = String(variantKey).toLowerCase().includes("free")
     ? "free_delivery"
-    : "discount_9";
+    : "discount_8";
 
   useEffect(() => {
     setSelectedChoice(flagsmithRecommendedChoice);
@@ -157,10 +157,10 @@ export default function App() {
 
   const isOfferUnlocked = subtotal >= MIN_ORDER_FOR_OFFER;
   const activeChoice = selectedChoice ?? flagsmithRecommendedChoice;
-  const savingsAmount = Math.round(subtotal * 0.09);
+  const savingsAmount = Math.round(subtotal * 0.08);
 
   const discountAmount = useMemo(() => {
-    if (!isOfferUnlocked || activeChoice !== "discount_9") return 0;
+    if (!isOfferUnlocked || activeChoice !== "discount_8") return 0;
     return savingsAmount;
   }, [isOfferUnlocked, activeChoice, savingsAmount]);
 
@@ -226,7 +226,7 @@ export default function App() {
       ? "Standard Checkout (Below ₹500)"
       : activeChoice === "free_delivery"
       ? "Free Delivery (₹500+)"
-      : "9% Off Order (₹500+)";
+      : "8% Off Order (₹500+)";
 
     try {
       flagsmith.trackEvent("purchase_completed", {
@@ -260,7 +260,7 @@ export default function App() {
           <span className="eyebrow">Flagsmith Experimentation Studio</span>
           <h1>OfferMart</h1>
           <p className="subtitle">
-            Unlock Free Delivery or 9% Off once your cart reaches ₹500.
+            Unlock Free Delivery or 8% Off once your cart reaches ₹500.
           </p>
         </div>
 
@@ -437,13 +437,13 @@ export default function App() {
                 type="button"
                 disabled={!isOfferUnlocked}
                 className={`offer-choice-btn ${
-                  isOfferUnlocked && activeChoice === "discount_9" ? "selected" : ""
+                  isOfferUnlocked && activeChoice === "discount_8" ? "selected" : ""
                 }`}
-                onClick={() => handleSelectOffer("discount_9")}
+                onClick={() => handleSelectOffer("discount_8")}
               >
-                <span className="choice-title">9% Off Order</span>
+                <span className="choice-title">8% Off Order</span>
                 <span className="choice-sub">
-                  {isOfferUnlocked ? `Saves ₹${savingsAmount} (9%)` : "9% off subtotal"}
+                  {isOfferUnlocked ? `Saves ₹${savingsAmount} (8%)` : "8% off subtotal"}
                 </span>
               </button>
             </div>
@@ -455,7 +455,7 @@ export default function App() {
               <strong>₹{subtotal}</strong>
             </div>
             <div>
-              <span>9% Offer Discount</span>
+              <span>8% Offer Discount</span>
               <strong>-₹{discountAmount}</strong>
             </div>
             <div>

@@ -14,9 +14,9 @@ const flagsmith = new Flagsmith({
 });
 
 let freeDeliveryCount = 0;
-let discount9Count = 0;
+let discount8Count = 0;
 let freeDeliveryConversions = 0;
-let discount9Conversions = 0;
+let discount8Conversions = 0;
 
 for (let i = 1; i <= TOTAL_USERS; i++) {
   const identity = `sim_test_user_${String(i).padStart(3, "0")}`;
@@ -31,8 +31,8 @@ for (let i = 1; i <= TOTAL_USERS; i++) {
     freeDeliveryCount += 1;
     if (converted) freeDeliveryConversions += 1;
   } else {
-    discount9Count += 1;
-    if (converted) discount9Conversions += 1;
+    discount8Count += 1;
+    if (converted) discount8Conversions += 1;
   }
 
   if (converted) {
@@ -47,7 +47,7 @@ console.log(
     {
       label: "SIMULATED_TEST_TRAFFIC",
       totalUsers: TOTAL_USERS,
-      discount9: { users: discount9Count, conversions: discount9Conversions },
+      discount8: { users: discount8Count, conversions: discount8Conversions },
       freeDelivery: { users: freeDeliveryCount, conversions: freeDeliveryConversions }
     },
     null,
