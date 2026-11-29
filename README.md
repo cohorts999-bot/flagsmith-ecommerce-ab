@@ -5,7 +5,7 @@
 A complete React + Vite e-commerce checkout A/B testing starter built on **Flagsmith Experimentation** (`@flagsmith/flagsmith` v12.4+ and `@flagsmith/nodejs` v9.5+), supporting both **self-hosted open-source Flagsmith** and **Flagsmith Cloud**.
 
 ## How Flagsmith Was Used
-1. **Multivariate Feature Flag (`checkout_offer`):** 50/50 split comparing **Variant A (`discount_50` — ₹50 off orders ₹500+)** vs. **Variant B (`free_delivery` — Free delivery on orders ₹500+)**, evaluated per shopper via `useExperiment("checkout_offer")`.
+1. **Multivariate Feature Flag (`checkout_offer`):** 50/50 split comparing **Variant A (`discount_50` — 10% off orders ₹500+)** vs. **Variant B (`free_delivery` — Free delivery on orders ₹500+)**, pre-selected via `useExperiment("checkout_offer")` with an interactive in-cart ₹500+ offer selector.
 2. **Warehouse-Backed Exposure & Conversion Tracking:** Connected a data warehouse to join flag exposures with `flagsmith.trackEvent("purchase_completed")` and `flagsmith.flushEvents()` on ₹500+ checkout completion.
 3. **Metric & Experiment Analysis (`checkout_offer_ab_test`):** Tracked `completed_purchases` across 240 simulated shoppers (`npm run simulate`) — **`free_delivery` converted at 25.42% (30/118)** vs. **`discount_50` at 16.39% (20/122)**.
 4. **Flagsmith CLI Workflow:** Bound project and environment config via `flagsmith init` (`flagsmith.json`).
